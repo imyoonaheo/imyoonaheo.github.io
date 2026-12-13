@@ -564,6 +564,12 @@ dialog::backdrop{background:rgba(20,12,6,.88)}
 .thm{width:40px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){
+.mo .rv,.mo .co.rv{translate:none;rotate:none;transition:opacity .9s ease;transition-delay:calc(var(--d,0)*140ms)}
+.mo .vwrap .c1,.mo .vwrap .c2,.mo .vwrap .c3{translate:none}
+.mo .vwrap .vm{scale:1;opacity:0;transition:opacity .6s ease .6s}
+.mo .vwrap.in .vm{opacity:1}
+.mo .bx{animation:fadein .7s ease both;animation-delay:calc(.2s + var(--i)*.08s)}
+@keyframes fadein{from{opacity:0}}
 .aff .caret,.aff .dot{animation:none}
 html{scroll-behavior:auto}
 .co,.bx{transition:none}
@@ -909,7 +915,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBig);
 
 /* motion */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(!RM&&'IntersectionObserver' in window){
+if('IntersectionObserver' in window){
   document.documentElement.classList.add('mo');
   const groups=[['.lbl'],['.rh'],['.rgrp'],['.co'],['.case'],['.au'],['.sheet'],['.slip .one'],['.slip .why'],['.hi > div'],['.slip .eq'],['#contact .card'],['.vwrap'],['.edge-one'],['.edg'],['.tags > div'],['.job'],['#about .item'],['.tt > *']];
   const cols=el=>{const g=el.parentNode;const t=getComputedStyle(g).gridTemplateColumns;return t&&t!=='none'?t.split(' ').length:1};
@@ -931,7 +937,7 @@ const NAMES={}; /* optional display names, e.g. 'kakao-ventures':'카카오벤�
 const readFor=()=>{let q=null;try{q=new URLSearchParams(location.search).get('for')}catch(e){}if(q&&q.trim()){const n=q.trim().slice(0,40);try{sessionStorage.setItem('pf-for',n)}catch(e){}return n}const m=location.hash.match(/^#for-([a-z0-9-]{1,40})$/i);if(m){const k=m[1].toLowerCase();const n=NAMES[k]||k.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');try{sessionStorage.setItem('pf-for',n)}catch(e){}return n}try{return sessionStorage.getItem('pf-for')}catch(e){return null}};
 const fit=el=>{const b=el.closest('.slot');if(!b||!el.offsetParent)return;let f=15;b.style.fontSize='';while(b.scrollWidth>b.clientWidth&&f>10.5){f-=.5;b.style.fontSize=f+'px'}};
 let FOR=readFor();addEventListener('hashchange',()=>{const n=readFor();if(n)FOR=n});
-document.querySelectorAll('.ty').forEach(el=>{const ph=el.dataset.t.split('|');const list=()=>FOR?[ph[0],FOR]:ph;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=FOR||ph[1];fit(el);addEventListener('hashchange',()=>{if(FOR){el.textContent=FOR;fit(el)}});return}el.textContent=ph[0];let p=0,c=ph[0].length,del=true;const tick=()=>{const L=list(),w=L[p]||'';if(!del){c++;el.textContent=w.slice(0,c);if(FOR&&w===FOR)fit(el);if(c>=w.length){if(FOR&&w===FOR)return;del=true;return setTimeout(tick,2200)}return setTimeout(tick,90)}c--;el.textContent=w.slice(0,c);if(c<=0){if(el.closest('.slot'))el.closest('.slot').style.fontSize='';del=false;p=(p+1)%L.length;return setTimeout(tick,450)}setTimeout(tick,40)};setTimeout(tick,scrollY>200?600:FOR?1700:5400)});
+document.querySelectorAll('.ty').forEach(el=>{const ph=el.dataset.t.split('|');const list=()=>FOR?[ph[0],FOR]:ph;const once=matchMedia('(prefers-reduced-motion:reduce)').matches;el.textContent=ph[0];let p=0,c=ph[0].length,del=true;const tick=()=>{const L=list(),w=L[p]||'';if(!del){c++;el.textContent=w.slice(0,c);if(FOR&&w===FOR)fit(el);if(c>=w.length){if(FOR&&w===FOR)return;if(once&&p===L.length-1)return;del=true;return setTimeout(tick,2200)}return setTimeout(tick,90)}c--;el.textContent=w.slice(0,c);if(c<=0){if(el.closest('.slot'))el.closest('.slot').style.fontSize='';del=false;p=(p+1)%L.length;return setTimeout(tick,450)}setTimeout(tick,40)};setTimeout(tick,scrollY>200?600:(FOR||once)?1700:5400)});
 
 /* journey map */
 (()=>{
