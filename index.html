@@ -595,6 +595,20 @@ html{scroll-behavior:auto}
 .edg .src li:not(.sl)+li:not(.sl)::before{content:"·";margin:0 9px;color:var(--mut);font-weight:400}
 .edg .flow li{font-size:16px;padding:13px 0}
 .edg .flow .fr{color:color-mix(in srgb,var(--ink) 72%,var(--paper))}
+
+/* Strength cards: three layers only (title, one line, where it was built) */
+.edg .bt{display:none}
+.edgs{gap:clamp(40px,4.5vw,64px) clamp(32px,4.5vw,72px)}
+.edg{padding-top:22px;border-top-width:2px}
+.edg h3{font-size:clamp(21px,1.9vw,24px);margin-bottom:10px}
+.edg .us{font-size:17px;line-height:1.7;margin:0;color:color-mix(in srgb,var(--ink) 85%,var(--paper));font-weight:400;max-width:34em}
+.edg .src{border-top:0;padding-top:0;margin-top:16px;gap:8px}
+.edg .src li.sl{display:none}
+.edg .src li:not(.sl)+li:not(.sl)::before{content:none}
+.edg .src li{font:600 13px/1 var(--sans);padding:7px 11px;border-radius:999px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.edg.lead .flow{margin-bottom:20px}
+.edg.lead .us{order:3}
+.edg.lead .src{order:4}
 </style>
 </head>
 <body>
