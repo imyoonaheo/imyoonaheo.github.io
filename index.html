@@ -583,6 +583,18 @@ html{scroll-behavior:auto}
 .hi .st:not(:last-child)::after{content:"+";position:absolute;right:-17px;top:-17px;width:22px;height:22px;display:grid;place-items:center;background:var(--box);color:var(--boxink);border-radius:50%;font:900 16px/1 var(--sans)}
 .rt strong{white-space:nowrap}
 }
+
+/* Strength cards: easier to read */
+.edg .us{font-size:17px;line-height:1.7;margin:0 0 16px}
+.edg .bt{font-size:15.5px;line-height:1.75;color:color-mix(in srgb,var(--ink) 80%,var(--paper))}
+.edg .bt small{display:block;margin:0 0 4px;padding:0;border:0;border-radius:0;font:800 13px var(--sans);color:var(--box2)}
+.edg .src{gap:6px 0;font-size:14px;padding-top:14px;margin-top:18px}
+.edg .src i{display:none}
+.edg .src li{font-size:14px;font-weight:700}
+.edg .src li.sl{font:800 13px var(--sans);color:var(--box2);margin-right:10px}
+.edg .src li:not(.sl)+li:not(.sl)::before{content:"·";margin:0 9px;color:var(--mut);font-weight:400}
+.edg .flow li{font-size:16px;padding:13px 0}
+.edg .flow .fr{color:color-mix(in srgb,var(--ink) 72%,var(--paper))}
 </style>
 </head>
 <body>
